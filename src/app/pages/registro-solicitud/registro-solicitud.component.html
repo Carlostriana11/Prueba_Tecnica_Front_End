@@ -1,0 +1,37 @@
+<div class="container">
+  <h2>Registro de Solicitud</h2>
+
+  <div class="form-group">
+    <label>Documento del Beneficiario:</label>
+    <input type="text" [(ngModel)]="numeroDocumento" placeholder="Ej: 10203040">
+    <button (click)="buscar()">🔍 Buscar</button>
+  </div>
+
+  <p *ngIf="beneficiario" class="info-success">
+    <strong>Funcionario, está registrando a:</strong> {{ beneficiario.NombreCompleto }}
+  </p>
+
+  <div class="form-group">
+    <label>Tipo de Beneficio:</label>
+    <select [(ngModel)]="tipoBeneficio">
+      <option value="">-- Seleccione una opción --</option>
+      <option *ngFor="let t of tipos" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <br>
+
+  <button 
+    (click)="enviarSolicitud()" 
+    [disabled]="!beneficiario || !tipoBeneficio"
+    class="btn-primary">
+    🚀 Enviar Solicitud
+  </button>
+
+  <p class="status-message" [ngClass]="{'error': !beneficiario, 'success': beneficiario}">
+    {{ mensaje }}
+  </p>
+
+  <hr>
+  <a routerLink="/consulta">Ir a consulta de solicitudes procesadas</a>
+</div>

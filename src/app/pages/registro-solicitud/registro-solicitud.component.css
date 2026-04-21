@@ -1,0 +1,135 @@
+/* Contenedor Principal */
+.container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+h2 {
+    color: #1a237e; /* Azul bancario */
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Grupos del Formulario */
+.form-group {
+    margin-bottom: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: 600;
+    color: #444;
+    font-size: 0.9rem;
+}
+
+/* Inputs y Selects */
+input[type="text"], select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    outline: none;
+}
+
+input[type="text"]:focus, select:focus {
+    border-color: #1a237e;
+    box-shadow: 0 0 0 2px rgba(26, 35, 126, 0.1);
+}
+
+/* Fila de Búsqueda (Input + Botón) */
+.form-group:first-of-type {
+    display: grid;
+    gap: 10px;
+    align-items: end;
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease; 
+}
+button:hover{
+    background-color:#0d47a1;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.btn-primary {
+    width: 100%;
+    background-color: #1a237e;
+    color: white;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #0d47a1;
+    transform: translateY(-1px);
+}
+
+.btn-primary:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+/* Mensajes de Estado */
+.info-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    border-left: 4px solid #4caf50;
+}
+
+.status-message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.success { color: #2e7d32; }
+.error { color: #d32f2f; }
+
+/* Enlace de navegación */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #1a237e;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* 📱 RESPONSIVE: Ajustes para Celulares */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 1.5rem;
+    }
+
+    .form-group:first-of-type {
+        grid-template-columns: 1fr; 
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}

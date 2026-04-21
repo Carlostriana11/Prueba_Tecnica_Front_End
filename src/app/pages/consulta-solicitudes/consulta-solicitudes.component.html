@@ -1,0 +1,36 @@
+<h2>Consulta de Solicitudes</h2>
+
+<div class="search-container">
+    <input type="text"
+        [(ngModel)]="filtro"
+        placeholder="Buscar por documento o folio"
+        class="form-control">
+</div>
+
+<div class="gallery-grid">
+    <div *ngFor="let s of solicitudesFiltradas" class="solicitud-card">
+        <div class="card-header">
+            <strong>Folio:</strong> {{ s.Folio }}
+            <span class="status-badge" [attr.data-status]="s.Estado">
+                {{ s.Estado }}
+            </span>
+        </div>
+        
+        <div class="card-body">
+            <p><strong>Beneficiario:</strong> {{ s.Nombre }}</p>
+            <p><strong>Tipo de Beneficio:</strong> {{ s.TipoBeneficio }}</p>
+            <p><strong>Puntaje (Score):</strong> {{ s.ScoreElegibilidad }}</p>
+            <p><strong>Motivo de Decisión:</strong> {{ s.MotivoDecision }}</p>
+        </div>
+
+        <div class="card-footer">
+            <small>Respuesta: {{ s.FechaRespuesta | date:'medium' }}</small>
+        </div>
+    </div>
+</div>
+
+<p *ngIf="solicitudesFiltradas.length === 0" class="no-results">
+    No se encontraron solicitudes procesadas.
+</p>
+<br>
+<a routerLink="/" class="btn-back">Volver al Registro</a>

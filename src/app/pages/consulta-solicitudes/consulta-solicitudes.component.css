@@ -1,0 +1,139 @@
+/* Contenedor General */
+h2 {
+    color: #1a237e;
+    text-align: center;
+    margin: 2rem 0;
+    font-weight: 600;
+}
+
+/* Buscador */
+.search-container {
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px; /* Estilo píldora */
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #1a237e;
+    box-shadow: 0 0 8px rgba(26, 35, 126, 0.2);
+}
+
+/* Galería Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+/* Tarjetas (Cards) */
+.solicitud-card {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.solicitud-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Cabecera de la Tarjeta */
+.card-header {
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Badges de Estado */
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.status-badge[data-status="Aprobado"] {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-badge[data-status="Rechazado"] {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.status-badge[data-status="En revisión"] {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Cuerpo de la Tarjeta */
+.card-body {
+    padding: 1.2rem;
+    flex-grow: 1;
+}
+
+.card-body p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.card-body strong {
+    color: #555;
+}
+
+/* Pie de la Tarjeta */
+.card-footer {
+    padding: 0.8rem 1.2rem;
+    background-color: #ffffff;
+    border-top: 1px dashed #eee;
+    color: #777;
+}
+
+/* Botón Volver */
+.btn-back {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 10px 25px;
+    background-color: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #5a6268;
+}
+
+
+/* 📱 Ajustes para móviles */
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr; /* Una sola columna en celulares */
+    }
+    
+    .container {
+        padding: 0.5rem;
+    }
+}
